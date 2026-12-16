@@ -10,6 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Descomprimir el proyecto
+        run: unzip -q mobrarities-forge*.zip
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,9 +23,10 @@ jobs:
           gradle-version: 8.1.1
 
       - name: Build
+        working-directory: mobrarities
         run: gradle build --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: mobrarities-jar
-          path: build/libs/*.jar
+          path: mobrarities/build/libs/*.jar
